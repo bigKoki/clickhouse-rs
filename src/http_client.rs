@@ -37,11 +37,11 @@ impl<C> sealed::Sealed for Client<C, RequestBody> {}
 
 // === Default ===
 
-const TCP_KEEPALIVE: Duration = Duration::from_secs(60);
+const TCP_KEEPALIVE: Duration = Duration::from_secs(1200);
 
 // ClickHouse uses 3s by default.
 // See https://github.com/ClickHouse/ClickHouse/blob/368cb74b4d222dc5472a7f2177f6bb154ebae07a/programs/server/config.xml#L201
-const POOL_IDLE_TIMEOUT: Duration = Duration::from_secs(2);
+const POOL_IDLE_TIMEOUT: Duration = Duration::from_secs(1200);
 
 pub(crate) fn default() -> impl HttpClient {
     let mut connector = HttpConnector::new();

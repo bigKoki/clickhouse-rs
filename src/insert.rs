@@ -12,14 +12,10 @@ use std::num::Saturating;
 use std::{future::Future, marker::PhantomData, time::Duration};
 
 // The desired max frame size.
-const BUFFER_SIZE: usize = 256 * 1024;
+const BUFFER_SIZE: usize = 50 * 1024 * 1024;
 // Threshold to send a chunk. Should be slightly less than `BUFFER_SIZE`
 // to avoid extra reallocations in case of a big last row.
-const MIN_CHUNK_SIZE: usize = const {
-    // to use the whole buffer's capacity
-    assert!(BUFFER_SIZE.is_power_of_two());
-    BUFFER_SIZE - 2048
-};
+const MIN_CHUNK_SIZE: usize = BUFFER_SIZE - 2048;
 
 /// Performs one `INSERT`.
 ///
